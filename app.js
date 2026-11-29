@@ -982,7 +982,8 @@
   function openAssign(id) {
     const m=S.member(id), plans=(S.data.plans||[]).filter(p=>p.isActive);
     if(!m)return; if(!plans.length){toast('Create an active membership plan first');return;}
-    modal('<h3>Assign membership · '+esc(m.name)+'</h3><label>Membership plan</label><select id="assign-plan">'+plans.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+S.money(p.price)+' · '+p.days+' days</option>').join('')+'</select><label>Start date</label><input id="assign-start" type="date" value="'+S.today()+'"><label>Discount (KES)</label><input id="assign-discount" type="number" min="0" step="0.01" value="0"><label>Notes (optional)</label><textarea id="assign-notes" rows="2"></textarea><div class="prev" id="assign-preview"></div><button class="btn block" id="assign-save-btn" onclick="saveAssignment(\''+id+'\')">Assign membership</button><button class="btn block ghost" onclick="closeModal()">Cancel</button>');
+    const assignmentRequestId=crypto.randomUUID();
+    modal('<h3>Assign membership · '+esc(m.name)+'</h3><input type="hidden" id="assign-request-id" value="'+assignmentRequestId+'"><label>Membership plan</label><select id="assign-plan">'+plans.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+S.money(p.price)+' · '+p.days+' days</option>').join('')+'</select><label>Start date</label><input id="assign-start" type="date" value="'+S.today()+'"><label>Discount (KES)</label><input id="assign-discount" type="number" min="0" step="0.01" value="0"><label>Notes (optional)</label><textarea id="assign-notes" rows="2"></textarea><div class="prev" id="assign-preview"></div><button class="btn block" id="assign-save-btn" onclick="saveAssignment(\''+id+'\')">Assign membership</button><button class="btn block ghost" onclick="closeModal()">Cancel</button>');
     $('#assign-plan').onchange=updateAssignPreview; $('#assign-start').onchange=updateAssignPreview; $('#assign-discount').oninput=updateAssignPreview; updateAssignPreview();
   }
   function updateAssignPreview() {
@@ -998,8 +999,21 @@
     assignmentSaving=true;
     if(btn){btn.disabled=true;btn.textContent='Saving membership…';}
     try {
-      const {error}=await db.from('member_memberships').insert({gym_member_id:id,plan_id:p.id,status:'active',start_date:start,end_date:S.addDays(start,p.days-1),price_at_purchase:p.price,discount_amount:discount,currency:'KES',notes:$('#assign-notes').value.trim()||null,created_by:currentUser.id,updated_by:currentUser.id});
-      if(error){databaseError(error);return;}
+      const requestId=$('#assign-request-id')?.value;
+      if(!requestId){toast('Assignment request expired. Please reopen the form.');return;}
+      const {error}=await db.from('member_memberships').insert({gym_member_id:id,assignment_request_id:requestId,plan_id:p.id,status:'active',start_date:start,end_date:S.addDays(start,p.days-1),price_at_purchase:p.price,discount_amount:discount,currency:'KES',notes:$('#assign-notes').value.trim()||null,created_by:currentUser.id,updated_by:currentUser.id});
+      if(error){
+        if(error.code==='23505'){
+          const {data:existing,error:lookupError}=await db.from('member_memberships').select('id').eq('assignment_request_id',requestId).eq('gym_member_id',id).maybeSingle();
+          if(!lookupError&&existing){
+            closeModal(); toast('Membership was already saved');
+            try { await loadMembershipsFromDatabase(); openMember(id); refresh(); }
+            catch(e) { console.error('Membership exists but refresh failed:',e); toast('Membership saved. Reload the page to refresh records.'); }
+            return;
+          }
+        }
+        databaseError(error);return;
+      }
       closeModal();
       toast('Membership assigned');
       try { await loadMembershipsFromDatabase(); openMember(id); refresh(); }
