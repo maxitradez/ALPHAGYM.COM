@@ -129,7 +129,7 @@ function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDa
 function money(v,c){return (c||'KES')+' '+Number(v||0).toLocaleString('en-KE',{minimumFractionDigits:0,maximumFractionDigits:2});}
 async function loadDashboard(user){
   const {data:member,error:memberError}=await sb.from('gym_members')
-    .select('id,member_number,full_name,phone,email,record_status,is_suspended')
+    .select('id,member_number,full_name,phone,email,joined_on,record_status,is_suspended')
     .eq('linked_user_id',user.id).maybeSingle();
   if(memberError) throw memberError;
   if(!member){
