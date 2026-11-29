@@ -1,6 +1,7 @@
 (function () {
   const S = Store, $ = s => document.querySelector(s), esc = S.esc;
   let route = 'home', filter = 'all', showArchivedMembers = false, archivedMembers = [], currentUser = null, currentProfile = null, currentRole = null;
+  let assignmentSaving = false, paymentSaving = false;
   let reportFrom = S.today().slice(0, 7) + '-01', reportTo = S.today();
   const db = window.alphaSupabase;
 
@@ -990,11 +991,23 @@
     $('#assign-preview').innerHTML='Price <b>'+S.money(p.price)+'</b> · Discount <b>'+S.money(discount)+'</b><br>Membership <b>'+S.fmtDate(start)+'</b> → <b>'+S.fmtDate(end)+'</b><br>Net price <b>'+S.money(net)+'</b>';
   }
   async function saveAssignment(id) {
+    if (assignmentSaving) return;
     const p=S.plan($('#assign-plan').value), start=$('#assign-start').value, discount=Number($('#assign-discount').value||0);
     if(!p||!start||!Number.isFinite(discount)||discount<0||discount>p.price){toast('Check the plan, start date and discount');return;}
-    const {error}=await db.from('member_memberships').insert({gym_member_id:id,plan_id:p.id,status:'active',start_date:start,end_date:S.addDays(start,p.days-1),price_at_purchase:p.price,discount_amount:discount,currency:'KES',notes:$('#assign-notes').value.trim()||null,created_by:currentUser.id,updated_by:currentUser.id});
-    if(error){databaseError(error);return;} try{await loadMembershipsFromDatabase();}catch(e){databaseError(e);return;}
-    closeModal();toast('Membership assigned');openMember(id);refresh();
+    const btn=$('#assign-save-btn');
+    assignmentSaving=true;
+    if(btn){btn.disabled=true;btn.textContent='Saving membership…';}
+    try {
+      const {error}=await db.from('member_memberships').insert({gym_member_id:id,plan_id:p.id,status:'active',start_date:start,end_date:S.addDays(start,p.days-1),price_at_purchase:p.price,discount_amount:discount,currency:'KES',notes:$('#assign-notes').value.trim()||null,created_by:currentUser.id,updated_by:currentUser.id});
+      if(error){databaseError(error);return;}
+      closeModal();
+      toast('Membership assigned');
+      try { await loadMembershipsFromDatabase(); openMember(id); refresh(); }
+      catch(e) { console.error('Membership saved but refresh failed:',e); toast('Membership saved. Reload the page to refresh records.'); }
+    } finally {
+      assignmentSaving=false;
+      if(btn){btn.disabled=false;btn.textContent='Assign membership';}
+    }
   }
   function openPay(id,membershipId) {
     const m=S.member(id), ms=memberMemberships(id).find(x=>x.id===membershipId);
@@ -1008,19 +1021,34 @@
       <label>Transaction reference (optional)</label><input id="payment-reference" maxlength="120" placeholder="M-Pesa code / bank reference">
       <label>Notes (optional)</label><textarea id="payment-notes" rows="2"></textarea>
       <p class="mut" style="font-size:.82rem">Partial payments are supported. Any remaining balance stays outstanding.</p>
-      <button class="btn block" onclick="savePay('${id}','${membershipId}')">Save payment</button><button class="btn block ghost" onclick="closeModal()">Cancel</button>`);
+      <button class="btn block" id="payment-save-btn" onclick="savePay('${id}','${membershipId}')">Save payment</button><button class="btn block ghost" onclick="closeModal()">Cancel</button>`);
   }
   async function savePay(id,membershipId) {
+    if (paymentSaving) return;
     const ms=memberMemberships(id).find(x=>x.id===membershipId);
     const amount=Number($('#payment-amount').value), method=$('#payment-method').value;
     const reference=$('#payment-reference').value.trim(), notes=$('#payment-notes').value.trim();
     if(!ms||!Number.isFinite(amount)||amount<=0||amount>membershipBalance(ms)+0.00001){toast('Enter an amount greater than zero and no more than the outstanding balance');return;}
-    const {error}=await db.from('payments').insert({gym_member_id:id,membership_id:membershipId,amount,currency:'KES',method,reference:reference||null,notes:notes||null});
-    if(error){databaseError(error);return;}
-    try{await loadPaymentsFromDatabase();}catch(e){databaseError(e);return;}
-    const remaining=membershipBalance(ms); closeModal();
-    toast(remaining<=0?'Membership fully paid':'Payment saved · balance '+S.money(remaining));
-    openMember(id); refresh();
+    const btn=$('#payment-save-btn');
+    paymentSaving=true;
+    if(btn){btn.disabled=true;btn.textContent='Saving payment…';}
+    try {
+      const {error}=await db.from('payments').insert({gym_member_id:id,membership_id:membershipId,amount,currency:'KES',method,reference:reference||null,notes:notes||null});
+      if(error){databaseError(error);return;}
+      closeModal();
+      try {
+        await loadPaymentsFromDatabase();
+        const remaining=membershipBalance(ms);
+        toast(remaining<=0?'Membership fully paid':'Payment saved · balance '+S.money(remaining));
+        openMember(id); refresh();
+      } catch(e) {
+        console.error('Payment saved but refresh failed:',e);
+        toast('Payment saved. Reload the page to refresh records.');
+      }
+    } finally {
+      paymentSaving=false;
+      if(btn){btn.disabled=false;btn.textContent='Save payment';}
+    }
   }
 
   function openVoidPayment(paymentId,memberId) {
