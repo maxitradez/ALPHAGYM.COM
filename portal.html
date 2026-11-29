@@ -179,7 +179,7 @@ function renderDashboard(member,memberships,payments,user){
     const left=daysBetween(today,current.end_date);
     const active=current.status==='active' && left>=0;
     $('planName').textContent=current.plan?.name||'Membership';
-    $('planStatus').textContent=active?'Active':(current.status||'Expired');
+    $('planStatus').textContent=active?'Active':(left<0?'Expired':(current.status||'Inactive'));
     $('planStatus').className='status'+(active?'':' expired');
     $('daysLeft').textContent=String(Math.max(0,left));
     $('expiryDate').textContent=fmtDate(current.end_date);
