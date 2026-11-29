@@ -3,70 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#122033">
-<title>Member Portal</title>
+<meta name="theme-color" content="#090909">
+<title>Member Portal | Alpha Gym</title>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d9b65b;--bg:#090909;--panel:#151513;--line:#302b21;--muted:#aaa49a;--text:#f4f1e9;--green:#80c99a;--red:#ef8c83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",Arial,sans-serif}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1040px)/2))}.top img{width:170px;max-height:48px;object-fit:contain}.top a{color:var(--gold);text-decoration:none;font-size:.85rem}.shell{max-width:1040px;margin:42px auto;padding:0 22px}.auth{max-width:430px;margin:55px auto;background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:12px}.eyebrow{font-size:.68rem;letter-spacing:.2em;color:var(--gold);font-weight:800}.auth h1,.welcome h1{font-size:2rem;line-height:1.1;margin:12px 0}.muted{color:var(--muted);line-height:1.65;font-size:.9rem}.tabs{display:flex;gap:8px;margin:22px 0}.tabs button{flex:1;background:#0b0b0a;color:var(--muted);border:1px solid var(--line);padding:11px;cursor:pointer}.tabs button.active{border-color:var(--gold);color:var(--gold)}label{display:block;font-size:.78rem;color:#d2cbbd;margin:15px 0 7px}input{width:100%;padding:13px;background:#0b0b0a;border:1px solid #3a352b;color:white;border-radius:5px;font:inherit;outline:none}input:focus{border-color:var(--gold)}.btn{border:0;background:var(--gold);color:#111;font-weight:800;padding:13px 17px;cursor:pointer;border-radius:4px}.btn:disabled{opacity:.55;cursor:wait}.block{width:100%;margin-top:18px}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.error{color:#ff9a90;font-size:.83rem;min-height:20px;margin-top:12px}.notice{padding:13px 15px;border:1px solid #665226;background:#211c10;color:#ead49c;border-radius:6px;font-size:.86rem;line-height:1.6;margin-top:16px}.dashboard{display:none}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.welcome h1{margin:7px 0}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:22px;margin-bottom:16px}.card h2{font-size:1rem;margin:0 0 18px}.membership{background:linear-gradient(120deg,#211c10,#151513);border-color:#6b5425}.plan-name{font-size:1.45rem;font-weight:800;margin:7px 0}.status{display:inline-block;border:1px solid #4d6e53;color:var(--green);padding:5px 9px;border-radius:20px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}.status.expired{border-color:#77443f;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{padding:14px;background:#0c0c0b;border:1px solid var(--line);border-radius:6px}.stat b{display:block;font-size:1.12rem}.stat small{display:block;color:var(--muted);margin-top:5px;font-size:.7rem}.reminder{padding:14px;border-left:3px solid var(--gold);background:#211c10;color:#f0dda9;line-height:1.6;font-size:.86rem;margin-top:12px}.payment{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.payment:last-child{border:0}.payment b{display:block;font-size:.9rem}.payment small{display:block;color:var(--muted);margin-top:4px}.empty{color:var(--muted);font-size:.86rem;padding:12px 0}.foot{text-align:center;color:#746f65;font-size:.72rem;padding:30px 0}.hidden{display:none!important}
+@media(max-width:700px){.shell{margin:25px auto}.auth{margin:28px auto;padding:23px}.grid{grid-template-columns:1fr}.welcome{align-items:flex-start}.welcome .btn{padding:10px 12px}.stats{gap:6px}.stat{padding:11px}.stat b{font-size:1rem}.top{height:64px}.top img{width:145px}}
+</style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="logo" href="index.html" id="logo"></a><nav><a href="index.html">← Website</a></nav></div></div>
-<div class="pwrap" id="root"></div>
-<div id="modal" onclick="if(event.target===this)this.classList.remove('open')"></div>
-<script src="store.js"></script>
-<script>
-const S = Store, esc = S.esc, root = document.getElementById('root');
-document.title = 'Member Portal · ' + S.CONFIG.gym;
-document.getElementById('logo').innerHTML = esc(S.CONFIG.gym).replace(/^(\S+)/, '<span>$1</span>');
-let mode = 'login', err = '';
-
-function authView() {
-  root.innerHTML = `<h2 style="margin-top:20px">${mode === 'login' ? 'Welcome back' : 'Join ' + esc(S.CONFIG.gym)}</h2>
-  <p class="mut" style="margin-bottom:16px">${mode === 'login' ? 'Check your membership, payments and visits.' : 'Create an account to get membership reminders by email.'}</p>
-  <div class="tabs2"><button class="${mode === 'login' ? 'on' : ''}" onclick="mode='login';err='';authView()">Log in</button><button class="${mode === 'signup' ? 'on' : ''}" onclick="mode='signup';err='';authView()">Sign up</button></div>
-  ${mode === 'signup' ? '<label>Full name</label><input id="n" autocomplete="name"><label>Phone</label><input id="p" type="tel" placeholder="07xx xxx xxx">' : ''}
-  <label>Email</label><input id="e" type="email" autocomplete="email">
-  <label>Password</label><input id="w" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submit()">
-  <div class="err">${err}</div>
-  <button class="btn block" onclick="submit()">${mode === 'login' ? 'Log in' : 'Create account'}</button>`;
-}
-function submit() {
-  const g = id => (document.getElementById(id) || {}).value || '';
-  const r = mode === 'login' ? S.login(g('e'), g('w')) : (!g('n').trim() || g('p').replace(/\D/g, '').length < 9 || !g('e').includes('@') ? { err: 'Fill in name, phone and a valid email.' } : S.signup({ name: g('n'), phone: g('p'), email: g('e'), pass: g('w') }));
-  if (r.err) { err = r.err; authView(); return; }
-  err = ''; home();
-}
-function home() {
-  const m = S.member(S.session()); if (!m) { S.logout(); return authView(); }
-  const s = S.status(m), pays = S.memberPayments(m.id), vis = S.memberVisits(m.id), last = pays[0];
-  const month = S.today().slice(0, 7), mv = vis.filter(c => S.ymd(c.in).startsWith(month)).length;
-  const days = last ? S.plan(last.planId).days : 30, pct = s.left > 0 ? Math.min(1, s.left / days) : 0, C = 2 * Math.PI * 52;
-  const col = { active: 'var(--grn)', expiring: 'var(--amb)', expired: 'var(--red)', none: 'var(--mut)' }[s.key];
-  root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px"><div><small>Hello,</small><h2 style="margin:0">${esc(m.name.split(' ')[0])}</h2></div><button class="btn ghost sm" onclick="S.logout();authView()">Log out</button></div>
-  <div class="card" style="text-align:center">
-    <div class="ring"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${pct * C} ${C}"/></svg>
-      <div><b style="color:${col}">${s.key === 'none' ? '—' : Math.max(0, s.left)}</b><small>${s.key === 'none' ? 'no plan' : 'days left'}</small></div></div>
-    <span class="badge b-${s.key}">${s.label}</span>
-    <p class="mut" style="margin:8px 0 14px">${s.key === 'none' ? 'You have no membership yet.' : (s.left < 0 ? 'Expired on ' : 'Valid until ') + '<b style="color:var(--txt)">' + S.fmtDate(s.end) + '</b>'}</p>
-    <button class="btn block" onclick="renew()">${s.key === 'active' ? 'Extend membership' : 'Renew membership'}</button>
+<header class="top"><a href="index.html"><img src="logo.svg" alt="Alpha Gym"></a><a href="index.html">← Back to website</a></header>
+<main class="shell">
+<section class="auth" id="authPanel">
+  <div class="eyebrow">ALPHA GYM MEMBER ACCESS</div>
+  <h1 id="authTitle">Your membership, in one place.</h1>
+  <p class="muted" id="authDesc">Sign in to view your plan, payment dates and membership expiry.</p>
+  <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+  <form id="authForm">
+    <label for="email">Email used when registering at Alpha Gym</label>
+    <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+    <div class="error" id="authError"></div>
+    <button class="btn block" id="submitBtn" type="submit">Log in</button>
+  </form>
+  <button class="btn ghost block" id="forgotBtn" type="button">Forgot password?</button>
+  <div class="notice hidden" id="authNotice"></div>
+</section>
+<section class="dashboard" id="dashboard">
+  <div class="welcome"><div><div class="eyebrow">MEMBER DASHBOARD</div><h1 id="memberName">Welcome</h1><div class="muted" id="memberMeta"></div></div><button class="btn ghost" id="logoutBtn" type="button">Log out</button></div>
+  <div class="grid">
+    <div>
+      <section class="card membership">
+        <div class="eyebrow">YOUR MEMBERSHIP</div>
+        <div class="plan-name" id="planName">Loading…</div>
+        <span class="status" id="planStatus">Checking</span>
+        <div class="stats">
+          <div class="stat"><b id="daysLeft">—</b><small>Days remaining</small></div>
+          <div class="stat"><b id="expiryDate">—</b><small>Expiry date</small></div>
+          <div class="stat"><b id="startDate">—</b><small>Start date</small></div>
+        </div>
+        <div id="expiryAlert"></div>
+      </section>
+      <section class="card"><h2>Payment history</h2><div id="paymentsList" class="empty">Loading payments…</div></section>
+    </div>
+    <div>
+      <section class="card"><h2>Account details</h2><div id="accountDetails" class="muted"></div></section>
+      <section class="card"><h2>Membership information</h2><div id="membershipDetails" class="muted"></div></section>
+      <section class="card"><h2>Expiry reminders</h2><p class="muted">Your dashboard will show an alert when your membership is close to expiry. Alpha Gym is preparing automatic email reminders too.</p><div id="reminderState" class="muted"></div></section>
+    </div>
   </div>
-  <div class="sum" style="margin-top:12px"><div><b>${mv}</b><small>Visits this month</small></div><div><b>${vis.length}</b><small>Total visits</small></div><div><b>${vis[0] ? S.fmtDate(S.ymd(vis[0].in)).slice(0, 6) : '—'}</b><small>Last visit</small></div></div>
-  <h3>Reminders</h3><div class="card">
-    <div class="tog"><span>Email reminders<br><small>${esc(m.email || 'no email')} · ${S.CONFIG.reminderDays} days before expiry</small></span><button class="sw ${m.prefs.email ? 'on' : ''}" onclick="tg('email')"></button></div>
-    <div class="tog" style="border:0"><span>WhatsApp reminders<br><small>${esc(m.phone)}</small></span><button class="sw ${m.prefs.whatsapp ? 'on' : ''}" onclick="tg('whatsapp')"></button></div></div>
-  <h3>Payment history</h3>${pays.length ? pays.slice(0, 6).map(p => `<div class="row"><div class="grow"><b>${S.money(p.amount)} · ${esc(S.plan(p.planId).name)}</b><small>${S.fmtDate(p.paid)} · ${p.method}${p.code ? ' · ' + esc(p.code) : ''}</small></div><small>→ ${S.fmtDate(p.end).slice(0, 6)}</small></div>`).join('') : '<div class="empty">No payments yet.</div>'}
-  <h3>Recent visits</h3>${vis.length ? vis.slice(0, 5).map(c => `<div class="row"><div class="grow"><b>${S.fmtDate(S.ymd(c.in))}</b><small>${S.fmtTime(c.in)} → ${c.out ? S.fmtTime(c.out) : 'inside now'}</small></div></div>`).join('') : '<div class="empty">No visits yet.</div>'}`;
+</section>
+<div class="foot">© <span id="year"></span> Alpha Gym · Strength • Discipline • Progress</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = window.supabase.createClient(
+  'https://phphtxrgnpemnspuvjhi.supabase.co',
+  'sb_publishable_62JzTKTeK4xuVUIHoLvcCw_Z6oodjkF'
+);
+const $ = id => document.getElementById(id);
+let mode = 'login';
+$('year').textContent = new Date().getFullYear();
+function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showNotice(message){$('authNotice').textContent=message;$('authNotice').classList.remove('hidden');}
+function hideNotice(){$('authNotice').classList.add('hidden');}
+function setMode(next){
+  mode=next;
+  $('loginTab').classList.toggle('active',mode==='login');
+  $('signupTab').classList.toggle('active',mode==='signup');
+  $('authTitle').textContent=mode==='login'?'Your membership, in one place.':'Create your Alpha Gym account.';
+  $('authDesc').textContent=mode==='login'?'Sign in to view your plan, payment dates and membership expiry.':'Use the exact email the receptionist entered when registering you at Alpha Gym.';
+  $('submitBtn').textContent=mode==='login'?'Log in':'Create account';
+  $('forgotBtn').classList.toggle('hidden',mode!=='login');
+  $('authError').textContent='';
+  hideNotice();
 }
-function tg(k) { const m = S.member(S.session()); m.prefs[k] = !m.prefs[k]; S.save(); home(); }
-function renew() {
-  const el = document.getElementById('modal');
-  el.innerHTML = `<div class="sheet"><h3>Renew via M-Pesa</h3><div class="prev"><b>1.</b> Go to M-Pesa → Lipa na M-Pesa → Buy Goods<br><b>2.</b> Till number: <b style="color:var(--acc);font-size:1.2rem">${esc(S.CONFIG.till)}</b><br><b>3.</b> Enter the plan amount and send<br><b>4.</b> Show the confirmation at the desk — your membership updates instantly.</div>
-  ${S.data.plans.map(p => `<div class="row"><div class="grow"><b>${esc(p.name)}</b><small>${p.days} day${p.days > 1 ? 's' : ''}</small></div><b>${S.money(p.price)}</b></div>`).join('')}
-  <button class="btn block ghost" onclick="document.getElementById('modal').classList.remove('open')">Close</button></div>`;
-  el.classList.add('open');
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('signupTab').addEventListener('click',()=>setMode('signup'));
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim().toLowerCase(), password=$('password').value;
+  $('authError').textContent='';hideNotice();$('submitBtn').disabled=true;
+  try{
+    if(mode==='signup'){
+      const {data,error}=await sb.auth.signUp({
+        email,password,
+        options:{
+          data:{account_type:'member_portal'},
+          emailRedirectTo:location.origin+'/portal.html'
+        }
+      });
+      if(error) throw error;
+      if(data.session){await loadDashboard(data.session.user);}
+      else showNotice('Account request received. Check your email and confirm your address before logging in. Use the same email that Alpha Gym has on your member record. If the email does not arrive, contact the gym team.');
+    }else{
+      const {data,error}=await sb.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      await loadDashboard(data.user);
+    }
+  }catch(err){
+    console.error('Member portal authentication:',err);
+    $('authError').textContent=mode==='signup'
+      ?'We could not create the account. Make sure this exact email is registered with Alpha Gym, check for an existing account, and try again.'
+      :'We could not sign you in. Check your email and password, or use Forgot password.';
+  }finally{$('submitBtn').disabled=false;}
+});
+$('forgotBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim().toLowerCase();
+  if(!email){$('authError').textContent='Enter your email address first.';return;}
+  $('authError').textContent='';
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/portal.html'});
+  showNotice(error?'We could not send a reset email right now. Please try again later.':'If an account exists for that email, a password reset link has been sent.');
+});
+$('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();$('dashboard').style.display='none';$('authPanel').style.display='block';setMode('login');});
+function nairobiToday(){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const v={};parts.forEach(p=>v[p.type]=p.value);return v.year+'-'+v.month+'-'+v.day;
 }
-S.session() && S.member(S.session()) ? home() : authView();
+function daysBetween(a,b){const x=new Date(a+'T00:00:00Z'),y=new Date(b+'T00:00:00Z');return Math.round((y-x)/86400000);}
+function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'});}
+function money(v,c){return (c||'KES')+' '+Number(v||0).toLocaleString('en-KE',{minimumFractionDigits:0,maximumFractionDigits:2});}
+async function loadDashboard(user){
+  const {data:member,error:memberError}=await sb.from('gym_members')
+    .select('id,member_number,full_name,phone,email,record_status,is_suspended')
+    .eq('linked_user_id',user.id).maybeSingle();
+  if(memberError) throw memberError;
+  if(!member){
+    await sb.auth.signOut();
+    $('authError').textContent='This login is not linked to an Alpha Gym member record. Please contact the receptionist.';
+    return;
+  }
+  const [mRes,pRes]=await Promise.all([
+    sb.from('member_memberships')
+      .select('id,status,start_date,end_date,price_at_purchase,discount_amount,currency,plan:membership_plans(name,duration_days)')
+      .eq('gym_member_id',member.id).order('end_date',{ascending:false}),
+    sb.from('payments')
+      .select('id,amount,currency,method,reference,received_at,membership_id')
+      .eq('gym_member_id',member.id).order('received_at',{ascending:false}).limit(20)
+  ]);
+  if(mRes.error) throw mRes.error;
+  if(pRes.error) throw pRes.error;
+  renderDashboard(member,mRes.data||[],pRes.data||[],user);
+}
+function renderDashboard(member,memberships,payments,user){
+  $('authPanel').style.display='none';$('dashboard').style.display='block';
+  $('memberName').textContent='Hello, '+member.full_name.split(' ')[0];
+  $('memberMeta').textContent='Member #'+member.member_number+' · '+(user.email||member.email||'');
+  $('accountDetails').innerHTML='<b>'+escapeHtml(member.full_name)+'</b><br>'+escapeHtml(member.email||user.email)+'<br>'+escapeHtml(member.phone||'Phone not recorded')+'<br>Member since '+fmtDate(member.joined_on);
+  const today=nairobiToday();
+  const current=memberships.find(m=>m.status==='active' && m.end_date>=today) || memberships[0];
+  if(!current){
+    $('planName').textContent='No membership assigned';
+    $('planStatus').textContent='No plan';$('planStatus').className='status expired';
+    $('daysLeft').textContent='—';$('expiryDate').textContent='—';$('startDate').textContent='—';
+    $('membershipDetails').textContent='Please visit the gym or contact the reception desk to ask about membership options.';
+    $('expiryAlert').innerHTML='';
+  }else{
+    const left=daysBetween(today,current.end_date);
+    const active=current.status==='active' && left>=0;
+    $('planName').textContent=current.plan?.name||'Membership';
+    $('planStatus').textContent=active?'Active':(current.status||'Expired');
+    $('planStatus').className='status'+(active?'':' expired');
+    $('daysLeft').textContent=String(Math.max(0,left));
+    $('expiryDate').textContent=fmtDate(current.end_date);
+    $('startDate').textContent=fmtDate(current.start_date);
+    $('membershipDetails').innerHTML='Plan: <b>'+escapeHtml(current.plan?.name||'Membership')+'</b><br>Duration: '+(current.plan?.duration_days||'—')+' days<br>Membership price: '+money(current.price_at_purchase,current.currency)+'<br>Record status: '+escapeHtml(current.status);
+    if(left===3)$('expiryAlert').innerHTML='<div class="reminder">Your membership expires in <b>3 days</b> ('+fmtDate(current.end_date)+'). Visit Alpha Gym to renew and keep your routine going.</div>';
+    else if(left===1)$('expiryAlert').innerHTML='<div class="reminder">Your membership expires tomorrow. Visit Alpha Gym to renew.</div>';
+    else if(left===0)$('expiryAlert').innerHTML='<div class="reminder">Your membership expires today. Visit Alpha Gym to renew.</div>';
+    else if(left<0)$('expiryAlert').innerHTML='<div class="reminder">This membership expired on '+fmtDate(current.end_date)+'. Please contact the gym to renew.</div>';
+    else $('expiryAlert').innerHTML='';
+  }
+  if(!payments.length)$('paymentsList').innerHTML='<div class="empty">No payments recorded yet.</div>';
+  else $('paymentsList').innerHTML=payments.map(p=>{
+    const paid=p.received_at?new Date(p.received_at).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'}):'Date not recorded';
+    return '<div class="payment"><div><b>'+money(p.amount,p.currency)+'</b><small>'+escapeHtml((p.method||'').toUpperCase())+(p.reference?' · '+escapeHtml(p.reference):'')+'</small></div><div style="text-align:right"><b>'+paid+'</b><small>Date paid</small></div></div>';
+  }).join('');
+  $('reminderState').textContent='Your expiry date is '+(current?fmtDate(current.end_date):'not yet set')+'. Please keep your email address up to date with the gym.';
+}
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){try{await loadDashboard(session.user);}catch(err){console.error(err);$('authError').textContent='Could not load your member records. Please refresh or contact Alpha Gym.';}}
+}
+sb.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_IN' && session && $('dashboard').style.display!=='block'){
+    setTimeout(()=>loadDashboard(session.user).catch(err=>{console.error(err);$('authError').textContent='Your account is signed in, but member records could not be loaded.';}),0);
+  }
+});
+init();
 </script>
 </body>
 </html>
