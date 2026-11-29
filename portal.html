@@ -31,6 +31,7 @@
     <button class="btn block" id="submitBtn" type="submit">Log in</button>
   </form>
   <button class="btn ghost block" id="forgotBtn" type="button">Forgot password?</button>
+  <button class="btn ghost block" id="resendBtn" type="button">Resend confirmation email</button>
   <div class="notice hidden" id="authNotice"></div>
 </section>
 <section class="dashboard" id="dashboard">
@@ -79,6 +80,7 @@ function setMode(next){
   $('authDesc').textContent=mode==='login'?'Sign in to view your plan, payment dates and membership expiry.':'Use the exact email the receptionist entered when registering you at Alpha Gym.';
   $('submitBtn').textContent=mode==='login'?'Log in':'Create account';
   $('forgotBtn').classList.toggle('hidden',mode!=='login');
+  $('resendBtn').classList.toggle('hidden',mode!=='login');
   $('authError').textContent='';
   hideNotice();
 }
@@ -109,8 +111,19 @@ $('authForm').addEventListener('submit',async e=>{
     console.error('Member portal authentication:',err);
     $('authError').textContent=mode==='signup'
       ?'We could not create the account. Make sure this exact email is registered with Alpha Gym, check for an existing account, and try again.'
-      :'We could not sign you in. Check your email and password, or use Forgot password.';
+      :'Sign-in failed: '+(err && err.message ? err.message : 'Please check your email and password.');
   }finally{$('submitBtn').disabled=false;}
+});
+$('resendBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim().toLowerCase();
+  if(!email){$('authError').textContent='Enter your email address first.';return;}
+  $('authError').textContent='';hideNotice();$('resendBtn').disabled=true;
+  try{
+    const {error}=await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+'/portal.html'}});
+    if(error) throw error;
+    showNotice('If this account is awaiting confirmation, a new verification email has been sent. Open the newest email and follow its link.');
+  }catch(err){$('authError').textContent='Could not resend confirmation: '+(err&&err.message?err.message:'Please try again later.');}
+  finally{$('resendBtn').disabled=false;}
 });
 $('forgotBtn').addEventListener('click',async()=>{
   const email=$('email').value.trim().toLowerCase();
