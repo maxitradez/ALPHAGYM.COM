@@ -263,6 +263,8 @@
 .footer-top span,.footer-bottom{font-size:.68rem;letter-spacing:.08em;color:var(--text-dim)}
 .footer-bottom{padding-top:16px}
 .footer-bottom a{color:var(--gold)}
+.footer-legal{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.footer-legal{gap:12px}}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -484,7 +486,13 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year"></span> Alpha Gym · Bomet Town</span>
-    <a href="#home">Back to top ↑</a>
+    <nav class="footer-legal" aria-label="Legal information">
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="gym-rules.html">Gym Rules</a>
+      <a href="health-safety.html">Health & Safety</a>
+      <a href="#home">Back to top ↑</a>
+    </nav>
   </div>
 </footer>
 
