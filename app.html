@@ -8,16 +8,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Alpha Gym | Operations</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43"><style>.app-brand-wrap{display:flex;align-items:center;gap:10px}.app-brand{width:42px;height:42px;border-radius:7px;object-fit:cover}</style>
 </head>
 <body class="app">
 <div id="gate"></div>
 <header class="top">
-  <div><b id="brand"></b><div class="date" id="date"></div></div>
+  <div class="app-brand-wrap"><img class="app-brand" src="icon.svg" alt="Alpha Gym wolf logo"><span id="brand" hidden></span><div class="date" id="date"></div></div>
   <div style="display:flex;align-items:center;gap:8px"><a class="btn ghost sm" href="index.html" aria-label="Back to Alpha Gym website">Website ↗</a><button class="btn ghost sm" onclick="openSettings()">Settings</button></div>
 </header>
 <main id="view"></main>
