@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c0d0f">
-<title>Alpha Gym | Serious strength training in Bomet Town</title>
-<meta name="description" content="Alpha Gym is a focused strength gym in Bomet Town. Fair rates, a real training floor, and no lounge extras.">
+<title>Alpha Gym | Serious training in Bomet Town</title>
+<meta name="description" content="Alpha Gym is on the second floor above Kipchimat Supermarket in Bomet Town. Daily KSh 200, weekly KSh 1,000, monthly KSh 3,000.">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,6 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
 .wrap{max-width:1024px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:40;background:rgba(12,13,15,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .nav-row{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -28,68 +27,62 @@ img{max-width:100%;display:block}
 .nav-links{display:flex;align-items:center;gap:22px;font-size:.9rem;color:var(--muted);font-weight:500}
 .nav-links a:hover{color:var(--fg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--accent);color:var(--ink);font-weight:700;font-size:.9rem;border-radius:4px}
-.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .mobile-links{display:none;gap:18px;overflow-x:auto;padding:8px 20px 10px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:40px;align-items:start}
-.eyebrow{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;margin:0}
-h1{font-size:clamp(3.2rem,7vw,5.4rem);max-width:14ch;margin-top:12px}
-.lead{max-width:34rem;color:var(--muted);font-size:1.08rem;margin:18px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:start}
+.eyebrow{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0}
+h1{font-size:clamp(3.1rem,7vw,5.2rem);max-width:16ch;margin-top:12px}
+.lead{max-width:34rem;color:var(--muted);font-size:1.05rem;margin:18px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:28px}
 .link{font-weight:600;font-size:.92rem}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.meta small{display:block;color:var(--dim);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.meta small,.label{display:block;color:var(--dim);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 .meta b{display:block;margin-top:4px;font-size:.95rem}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:24px}
-.card h3{margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.row span{color:var(--muted)}
-.row strong{text-align:right}
+.card h3{margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-family:Inter,sans-serif;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.row span{color:var(--muted);flex:none}
+.row strong{text-align:right;font-weight:600}
 .row:last-of-type{border-bottom:0}
-.note{margin:12px 0 0;text-align:center;color:var(--dim);font-size:.75rem}
 .card .btn{width:100%;margin-top:18px}
-.bar{background:var(--bg2);border-bottom:1px solid var(--line)}
-.bar ul{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;margin:0;padding:14px 0;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 section{padding:72px 0}
-h2{font-size:clamp(2.4rem,5vw,3.4rem);max-width:16ch}
+h2{font-size:clamp(2.4rem,5vw,3.4rem);max-width:18ch}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .tile{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg3)}
-.tile .n,.plan .n{font-size:.72rem;letter-spacing:.14em;font-weight:700;color:var(--accent)}
-.tile h3,.plan h3{font-family:Inter,sans-serif;font-size:1.1rem;margin:12px 0 8px;letter-spacing:0;line-height:1.2}
+.tile h3,.plan h3{font-family:Inter,sans-serif;font-size:1.05rem;margin:0 0 8px;line-height:1.25;font-weight:650}
 .tile p,.plan p{margin:0;color:var(--muted);font-size:.9rem}
 #training{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#training .grid2{margin-top:28px}
 #training .tile{background:var(--bg)}
 #memberships{background:var(--paper);color:var(--dark)}
-#memberships .eyebrow{color:#8a6d28}
-#memberships h2{color:var(--dark)}
-#memberships .sub{color:var(--darkm);max-width:28rem;margin-top:12px}
-.plan{background:#fff;border:1px solid #e4e0d8;border-radius:10px;padding:22px;min-height:250px;display:flex;flex-direction:column;position:relative}
+#memberships h2,#memberships .tile h3{color:var(--dark)}
+#memberships .sub,#memberships .tile p{color:var(--darkm)}
+#memberships .tile{background:transparent;border-color:#e4e0d8}
+.plan{background:#fff;border:1px solid #e4e0d8;border-radius:10px;padding:22px;min-height:220px;display:flex;flex-direction:column;position:relative}
 .plan.feat{background:var(--dark);color:var(--fg);border-color:var(--dark)}
-.plan.feat:before{content:"MOST USED";position:absolute;top:-10px;left:18px;background:var(--accent);color:var(--ink);font-size:.65rem;font-weight:800;letter-spacing:.08em;padding:3px 8px}
-.plan .n.dim{color:#8a6d28}
+.plan.feat:before{content:"FULL MONTH";position:absolute;top:-10px;left:18px;background:var(--accent);color:var(--ink);font-size:.65rem;font-weight:800;letter-spacing:.08em;padding:3px 8px}
 .plan p{color:var(--darkm)}
 .plan.feat p{color:var(--muted)}
-.price{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;font-weight:700;margin-top:20px;line-height:1}
-.unit{font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#8a6d28;margin-top:4px}
-.plan.feat .unit,.plan.feat .ask{color:var(--accent)}
-.ask{margin-top:auto;padding-top:18px;font-size:.85rem;font-weight:700}
-.fine{margin-top:16px;font-size:.78rem;color:var(--darkm)}
-#visit{text-align:center;border-top:1px solid var(--line)}
-#visit p{color:var(--muted);max-width:32rem;margin:14px auto 0}
-.visit-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.price{font-family:"Barlow Condensed",sans-serif;font-size:2.7rem;font-weight:700;margin-top:auto;padding-top:20px;line-height:1}
+.unit{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#8a6d28;margin-top:4px}
+.plan.feat .unit{color:var(--accent)}
+#visit dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+#visit dd{margin:8px 0 0;font-size:.95rem}
 footer{border-top:1px solid var(--line);padding:22px 0}
 .foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
-.foot nav a:hover{color:var(--fg)}
-.foot span{font-size:.75rem;color:var(--dim);letter-spacing:.04em}
-@media(max-width:800px){
-  .hero-grid,.grid3,.meta{grid-template-columns:1fr}
+.foot span{font-size:.75rem;color:var(--dim)}
+@media(max-width:860px){
+  .hero-grid,.grid3,.grid2,#visit dl,.meta{grid-template-columns:1fr}
   .nav-links a:not(.btn){display:none}
   .mobile-links{display:flex}
   .hero{padding:48px 0}
   section{padding:56px 0}
-  h1{font-size:3.1rem}
+  h1{font-size:3rem}
+  .row{flex-direction:column;gap:4px}
+  .row strong{text-align:left}
 }
 </style>
 </head>
@@ -99,14 +92,14 @@ footer{border-top:1px solid var(--line);padding:22px 0}
     <a class="brand" href="#home">ALPHA <span>GYM</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#why">Why Alpha</a>
-      <a href="#training">Training</a>
+      <a href="#training">Training & Classes</a>
       <a href="#memberships">Memberships</a>
-      <a class="btn" href="#visit">Visit the gym</a>
+      <a class="btn" href="#visit">Visit us</a>
     </nav>
   </div>
   <nav class="mobile-links" aria-label="Sections">
     <a href="#why">Why Alpha</a>
-    <a href="#training">Training</a>
+    <a href="#training">Training & Classes</a>
     <a href="#memberships">Memberships</a>
   </nav>
 </header>
@@ -116,59 +109,45 @@ footer{border-top:1px solid var(--line);padding:22px 0}
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Bomet Town</p>
-        <h1>Serious strength training. Fair price.</h1>
-        <p class="lead">A focused floor in Bomet Town for people who lift. Honest rates. No lounge extras. No inflated memberships.</p>
+        <h1>Serious training. Fair price.</h1>
+        <p class="lead">Strength work, group classes, and coaching on the second floor above Kipchimat Supermarket. No inflated memberships.</p>
         <div class="actions">
-          <a class="btn" href="#visit">Visit the gym</a>
-          <a class="link" href="#memberships">See memberships</a>
+          <a class="btn" href="#visit">Visit us</a>
+          <a class="link" href="#memberships">See prices</a>
         </div>
         <div class="meta">
-          <div><small>Floor</small><b>Strength first</b></div>
-          <div><small>Price</small><b>Posted, not padded</b></div>
-          <div><small>Town</small><b>Bomet</b></div>
+          <div><small>Daily</small><b>KSh 200</b></div>
+          <div><small>Weekly</small><b>KSh 1,000</b></div>
+          <div><small>Monthly</small><b>KSh 3,000</b></div>
         </div>
       </div>
       <aside class="card">
-        <h3>Before you walk in</h3>
-        <div class="row"><span>Location</span><strong>[INSERT LOCATION/LANDMARK]</strong></div>
-        <div class="row"><span>Hours</span><strong>[INSERT HOURS]</strong></div>
-        <div class="row"><span>Floor</span><strong>[INSERT EQUIPMENT HIGHLIGHTS]</strong></div>
-        <a class="btn" href="https://wa.me/[INSERT WHATSAPP]?text=Hi%20Alpha%20Gym%2C%20I%20want%20to%20train%20in%20Bomet.">Ask on WhatsApp</a>
-        <p class="note">Number: [INSERT WHATSAPP]. Rates are confirmed before you pay.</p>
+        <h3>Find the gym</h3>
+        <div class="row"><span>Where</span><strong>Above Kipchimat Supermarket, second floor, Bomet Town</strong></div>
+        <div class="row"><span>Weekdays</span><strong>Monday–Friday, 5:30 AM – 10:00 PM</strong></div>
+        <div class="row"><span>Weekends</span><strong>7:00 AM – 10:00 PM</strong></div>
+        <div class="row"><span>Aerobics</span><strong>Mon–Fri. Morning 6:30–7:30 AM. Evening 5:50–7:00 PM.</strong></div>
+        <a class="btn" href="#visit">Plan a visit</a>
       </aside>
     </div>
   </section>
 
-  <div class="bar">
-    <div class="wrap">
-      <ul>
-        <li>Barbell training</li>
-        <li>Discipline over hype</li>
-        <li>Fair price in Bomet</li>
-        <li>Results from showing up</li>
-      </ul>
-    </div>
-  </div>
-
   <section id="why">
     <div class="wrap">
-      <p class="eyebrow">Why train here</p>
-      <h2>A floor that matches the work.</h2>
+      <p class="eyebrow">Why Alpha</p>
+      <h2>A floor you can actually use.</h2>
       <div class="grid3">
         <article class="tile">
-          <div class="n">01</div>
-          <h3>Training floor</h3>
-          <p>Built for lifting, not lounging. [INSERT EQUIPMENT HIGHLIGHTS]</p>
+          <h3>Open when you train</h3>
+          <p>Monday–Friday, 5:30 AM – 10:00 PM. Weekends, 7:00 AM – 10:00 PM.</p>
         </article>
         <article class="tile">
-          <div class="n">02</div>
-          <h3>Hours you can use</h3>
-          <p>Open [INSERT HOURS]. Train when your day actually allows it.</p>
+          <h3>Easy to find</h3>
+          <p>Above Kipchimat Supermarket, second floor, Bomet Town. Ask for the second floor.</p>
         </article>
         <article class="tile">
-          <div class="n">03</div>
-          <h3>Honest price</h3>
-          <p>You pay for access to the floor. Not for a café, a playlist brand, or a contract you did not ask for.</p>
+          <h3>Price is on the card</h3>
+          <p>KSh 200 a day, KSh 1,000 a week, or KSh 3,000 a month. Guidance is KSh 200 a session, billed apart from membership unless you agree otherwise.</p>
         </article>
       </div>
     </div>
@@ -176,23 +155,24 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 
   <section id="training">
     <div class="wrap">
-      <p class="eyebrow">What you get</p>
-      <h2>First visit, then the work.</h2>
-      <div class="grid3">
+      <p class="eyebrow">Training and classes</p>
+      <h2>What happens on the floor.</h2>
+      <div class="grid2">
         <article class="tile">
-          <div class="n">01</div>
-          <h3>Find the door</h3>
-          <p>Alpha Gym is in Bomet Town at [INSERT LOCATION/LANDMARK].</p>
+          <h3>Strength and conditioning</h3>
+          <p>General gym access, strength training, muscle building, weight-loss programmes, full-body work, and cardio for endurance.</p>
         </article>
         <article class="tile">
-          <div class="n">02</div>
-          <h3>See the floor</h3>
-          <p>Walk the room. Racks, bars, and free weights are the point. [INSERT EQUIPMENT HIGHLIGHTS]</p>
+          <h3>Group aerobics</h3>
+          <p>Monday–Friday. Morning 6:30–7:30 AM. Evening 5:50–7:00 PM. Led by the instructor on the rota. General aerobics, dance fitness, full-body sessions, cardio, and themed classes.</p>
         </article>
         <article class="tile">
-          <div class="n">03</div>
-          <h3>Pick a plan and start</h3>
-          <p>Day pass if you are testing it. Monthly if you are staying. Ask the rate, then train.</p>
+          <h3>Guided sessions</h3>
+          <p>An instructor builds the session around your goal. KSh 200 per session, separate from the membership unless you agree otherwise.</p>
+        </article>
+        <article class="tile">
+          <h3>Community</h3>
+          <p>Outdoor hikes, team sessions, fitness challenges, themed aerobics, and member events. Ask at the desk what is on this month.</p>
         </article>
       </div>
     </div>
@@ -201,46 +181,61 @@ footer{border-top:1px solid var(--line);padding:22px 0}
   <section id="memberships">
     <div class="wrap">
       <p class="eyebrow">Memberships</p>
-      <h2>Simple plans. Fair prices.</h2>
-      <p class="sub">Day pass if you are trying the floor. Monthly if you are staying. Student or off-peak if that window fits you.</p>
+      <h2>Daily, weekly, or monthly.</h2>
+      <p class="sub">Gym access is the membership. A guided session is KSh 200 on top, unless you and the instructor agree it is included.</p>
       <div class="grid3">
         <article class="plan">
-          <div class="n dim">01</div>
-          <h3>Day pass</h3>
-          <p>One session. Full floor. For a first look or a single training day.</p>
-          <div class="price">[INSERT RATE — DAY]</div>
-          <div class="unit">KES · CONFIRM AT THE DESK</div>
-          <a class="ask" href="#visit">Ask before you join</a>
-        </article>
-        <article class="plan feat">
-          <div class="n">02</div>
-          <h3>Monthly</h3>
-          <p>Consistent access for people who train every week. The plan most members use.</p>
-          <div class="price">[INSERT RATE — MONTH]</div>
-          <div class="unit">KES · CONFIRM AT THE DESK</div>
-          <a class="ask" href="#visit">Ask before you join</a>
+          <h3>Daily</h3>
+          <p>One day on the floor. Useful for a first visit.</p>
+          <div class="price">KSh 200</div>
+          <div class="unit">per day</div>
         </article>
         <article class="plan">
-          <div class="n dim">03</div>
-          <h3>Student / off-peak</h3>
-          <p>A lower rate for students or sessions inside the off-peak window you set.</p>
-          <div class="price">[INSERT RATE — STUDENT]</div>
-          <div class="unit">KES · CONFIRM AT THE DESK</div>
-          <a class="ask" href="#visit">Ask before you join</a>
+          <h3>Weekly</h3>
+          <p>Seven days of access if you train more than once.</p>
+          <div class="price">KSh 1,000</div>
+          <div class="unit">per week</div>
+        </article>
+        <article class="plan feat">
+          <h3>Monthly</h3>
+          <p>The rate for people who train through the month.</p>
+          <div class="price">KSh 3,000</div>
+          <div class="unit">per month</div>
         </article>
       </div>
-      <p class="fine">Confirm the current rate on WhatsApp or at the desk before you pay.</p>
+      <div class="grid2">
+        <article class="tile">
+          <h3>Guided session</h3>
+          <p><strong>KSh 200</strong> per session. Workout guidance from an instructor, based on your goal. Not bundled into the monthly fee unless agreed.</p>
+        </article>
+        <article class="tile">
+          <h3>Group class times</h3>
+          <p>Monday to Friday only. Morning 6:30 AM – 7:30 AM. Evening 5:50 PM – 7:00 PM. Instructors rotate on the schedule.</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="visit">
     <div class="wrap">
-      <p class="eyebrow">Visit</p>
-      <h2>Come train.</h2>
-      <p>[INSERT LOCATION/LANDMARK]. Hours: [INSERT HOURS]. Phone: [INSERT PHONE].</p>
-      <div class="visit-actions">
-        <a class="btn" href="https://wa.me/[INSERT WHATSAPP]?text=Hi%20Alpha%20Gym%2C%20I%20want%20to%20train%20in%20Bomet.">WhatsApp the gym</a>
-        <a class="btn ghost" href="tel:[INSERT PHONE]">Call [INSERT PHONE]</a>
+      <p class="eyebrow">Visit us</p>
+      <h2>Second floor. Above Kipchimat.</h2>
+      <dl>
+        <div>
+          <dt class="label">Location</dt>
+          <dd>Above Kipchimat Supermarket, second floor, Bomet Town.</dd>
+        </div>
+        <div>
+          <dt class="label">Hours</dt>
+          <dd>Monday–Friday, 5:30 AM – 10:00 PM.<br>Weekends, 7:00 AM – 10:00 PM.</dd>
+        </div>
+        <div>
+          <dt class="label">First visit</dt>
+          <dd>Come up, look at the floor, and pick daily, weekly, or monthly. Classes run weekday mornings and evenings.</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="#memberships">Check the rates</a>
       </div>
     </div>
   </section>
