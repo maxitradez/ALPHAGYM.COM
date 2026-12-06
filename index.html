@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d0f">
 <title>Alpha Gym | Serious training in Bomet Town</title>
 <meta name="description" content="Alpha Gym is on the second floor above Kipchimat Supermarket in Bomet Town. Daily KSh 200, weekly KSh 1,000, monthly KSh 3,000.">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1024px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:40;background:rgba(12,13,15,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .nav-row{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.7rem;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.7rem;letter-spacing:.04em}.brand img{width:42px;height:42px;object-fit:cover;border-radius:7px}
 .brand span{color:var(--accent)}
 .nav-links{display:flex;align-items:center;gap:22px;font-size:.9rem;color:var(--muted);font-weight:500}
 .nav-links a:hover{color:var(--fg)}
@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 <body>
 <header class="nav">
   <div class="wrap nav-row">
-    <a class="brand" href="#home">ALPHA <span>GYM</span></a>
+    <a class="brand" href="#home"><img src="icon.svg" alt="Alpha Gym wolf logo">ALPHA <span>GYM</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#why">Why Alpha</a>
       <a href="#training">Training & Classes</a>
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
       </div>
       <aside class="card">
         <h3>Find the gym</h3>
-        <div class="row"><span>Where</span><strong>Above Kipchimat Supermarket, second floor, Bomet Town</strong></div>
+        <div class="row"><span>Where</span><strong>Above Kipchimat Supermarket, second floor, Bomet Town</strong></div><div class="row"><span>Landmark</span><strong>Opposite Bomet Main Stage</strong></div><div class="row"><span>Phone</span><strong><a href="tel:2540777120">2540777120</a></strong></div>
         <div class="row"><span>Weekdays</span><strong>Monday–Friday, 5:30 AM – 10:00 PM</strong></div>
         <div class="row"><span>Weekends</span><strong>7:00 AM – 10:00 PM</strong></div>
         <div class="row"><span>Aerobics</span><strong>Mon–Fri. Morning 6:30–7:30 AM. Evening 5:50–7:00 PM.</strong></div>
@@ -243,13 +243,13 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 
 <footer>
   <div class="wrap foot">
-    <span>Alpha Gym · Bomet Town</span>
+    <span>Alpha Gym · Bomet Town · Opposite Bomet Main Stage</span>
     <nav aria-label="Secondary">
       <a href="portal.html">Member login</a>
       <a href="app.html">Management</a>
       <a href="terms.html">Policies</a>
       <a href="privacy.html">Privacy</a>
-      <a href="gym-rules.html">Gym rules</a>
+      <a href="gym-rules.html">Gym rules</a>\n      <a href="https://www.tiktok.com/@alphagymbomet" target="_blank" rel="noopener">TikTok</a>
     </nav>
   </div>
 </footer>
