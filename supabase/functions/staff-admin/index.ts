@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
 
       const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
         data: { full_name },
-        redirectTo: 'https://maxitradez.github.io/ALPHAGYM.COM/app.html',
+        redirectTo: 'https://alphagym-com.pages.dev/reset-password.html',
       })
       if (inviteError || !invited.user) return json({ error: inviteError?.message || 'Invitation could not be sent.' }, req, 400)
 
