@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
 <title id="title">Alpha Gym</title><desc id="desc">Blue Alpha A combined with a barbell, with Alpha Gym name and Strength Discipline Progress tagline.</desc>
 <defs><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7e6ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#0b3ea8"/></linearGradient></defs>
-<rect width="900" height="280" rx="22" fill="#0c2348"/>
+<rect width="900" height="280" rx="22" fill="#12243f" stroke="#3d7eff" stroke-width="8"/>
 <g transform="translate(28 8)" fill="none" stroke="url(#blue)" stroke-linejoin="round">
 <path d="M75 174 151 28 227 174" stroke-width="17"/>
 <path d="M112 126h78" stroke-width="13"/>
